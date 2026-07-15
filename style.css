@@ -1,0 +1,1612 @@
+/* ==========================================================================
+   CSS VARIABLES & DESIGN SYSTEM
+   ========================================================================== */
+:root {
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Color Palette */
+    --color-bg-dark: #050b14;
+    --color-primary: #1e3a8a;
+    --color-accent: #00d2ff;
+    --color-accent-hover: #00a8cc;
+    --color-text-light: #f8fafc;
+    --color-text-muted: #94a3b8;
+    
+    /* Gradients */
+    --gradient-accent-blue: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    --gradient-premium-blue: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    --gradient-glass-border: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+    
+    /* Layout */
+    --navbar-height: 80px;
+    
+    /* Parallax Scroll Controls (updated by JS) */
+    --scroll-progress-1: 0; /* 0 to 1 */
+    --scroll-progress-2: 0; /* 0 to 1 */
+    --scroll-progress-3: 0; /* 0 to 1 */
+    --scroll-progress-4: 0; /* 0 to 1 */
+}
+
+/* ==========================================================================
+   BASE STYLES & RESET
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) var(--color-bg-dark);
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Scrollbar customization for webkit */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+body::-webkit-scrollbar-track {
+    background: var(--color-bg-dark);
+}
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   NAVBAR (PREMIUM GLASSMORPHISM)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.4s ease;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+}
+
+/* Active scrolled state */
+.navbar.scrolled {
+    background: rgba(5, 11, 20, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+}
+
+.nav-logo-icon {
+    font-size: 1.4rem;
+    margin-right: 0.5rem;
+    color: var(--color-accent);
+    transform: rotate(-15deg);
+    transition: transform 0.4s ease;
+}
+
+.logo:hover .nav-logo-icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+.logo-accent {
+    color: var(--color-accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-text-light);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-accent-blue);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.btn-nav {
+    background: var(--gradient-accent-blue);
+    color: #000;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+}
+
+/* ==========================================================================
+   PARALLAX STRUCTURE
+   ========================================================================== */
+.parallax-container {
+    width: 100%;
+}
+
+.parallax-section {
+    position: relative;
+    width: 100%;
+    /* Scroll space helper height */
+    height: 200vh;
+}
+
+#hero-section {
+    height: 300vh; /* More room for the zoom effect */
+}
+
+#destinations-section {
+    height: 150vh; /* Shrunk from 200vh for a tighter sticking transition and less scroll gap */
+}
+
+#luxury-section {
+    height: 150vh; /* Shrunk from 250vh to make the day-to-night transition tighter and less scroll gap */
+}
+
+#booking-section {
+    height: 180vh; /* Smooth sticking space for ticket ripping transition + natural scroll for footer */
+}
+
+.sticky-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.booking-sticky-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* ==========================================================================
+   SCENE 1: HERO (AIRPLANE WINDOW ZOOM)
+   ========================================================================== */
+.sky-bg-shared {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -10; /* Render behind all layout elements and content */
+    /* Beautiful daytime stratospheric blue sky gradient shared across scenes 1 and 2 */
+    background: linear-gradient(180deg, #0c1b33 0%, #1e3c72 40%, #2a5298 75%, #173766 100%);
+    pointer-events: none;
+}
+
+.ambient-glow {
+    position: absolute;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(24, 62, 122, 0) 70%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.clouds-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: calc(1 - var(--scroll-progress-1) * 1.5);
+}
+
+.cloud {
+    position: absolute;
+    filter: url(#cloud-mask) blur(2px);
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.cloud-1 {
+    width: 550px;
+    height: auto;
+    top: 55%;
+    left: -10%;
+    animation: driftLeft 70s infinite linear;
+}
+
+.cloud-2 {
+    width: 650px;
+    height: auto;
+    top: 30%;
+    right: -15%;
+    animation: driftRight 90s infinite linear;
+}
+
+/* The Airplane Window Frame Container */
+.window-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Dynamically scaled via CSS variable */
+    transform: translate(-50%, -50%) scale(calc(1 + var(--scroll-progress-1) * 11)); /* Zoom factor up to 12x */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+    opacity: calc(1 - clamp(0, (var(--scroll-progress-1) - 0.7) * 3.33, 1)); /* Fades out towards the end */
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.window-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    z-index: 4; /* Behind the window frame so it's masked, but readable */
+    opacity: calc(1 - var(--scroll-progress-1) * 3); /* Fades out fast */
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.hero-tag {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-desc {
+    font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    gap: 0.8rem;
+}
+
+.scroll-mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 12px;
+    position: relative;
+}
+
+.scroll-wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheelAnim 2s infinite ease-in-out;
+}
+
+/* Animations */
+@keyframes scrollWheelAnim {
+    0% { top: 6px; opacity: 1; }
+    50% { top: 18px; opacity: 0; }
+    100% { top: 6px; opacity: 1; }
+}
+
+@keyframes driftLeft {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(100px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes driftRight {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(-120px); }
+    100% { transform: translateX(0); }
+}
+
+.hero-bottom-clouds {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6; /* Sit in front of the window-overlay (z-index: 5) to mask the window exit */
+    overflow: hidden;
+}
+
+.t-cloud {
+    position: absolute;
+    filter: url(#cloud-mask);
+    pointer-events: none;
+    transform-origin: bottom center;
+}
+
+/* Back transition cloud: rises slowly, fades in */
+.t-cloud-back-1 {
+    width: 60%;
+    bottom: -5%;
+    left: 10%;
+    opacity: calc(var(--scroll-progress-1) * 0.7);
+    filter: url(#cloud-mask) blur(3px);
+    transform: translateY(calc((1 - var(--scroll-progress-1)) * 150px)) scale(calc(0.9 + var(--scroll-progress-1) * 0.2));
+    will-change: transform, opacity;
+}
+
+/* Mid transition cloud: rises at normal speed, scales up, mirrored */
+.t-cloud-mid-1 {
+    width: 70%;
+    bottom: -8%;
+    right: -10%;
+    opacity: calc(var(--scroll-progress-1) * 0.85);
+    filter: url(#cloud-mask) blur(1px);
+    transform: translateY(calc((1 - var(--scroll-progress-1)) * 250px)) scale(calc(1 + var(--scroll-progress-1) * 0.4)) scaleX(-1);
+    will-change: transform, opacity;
+}
+
+/* Front transition cloud: rises very fast, large, blurry for depth of field */
+.t-cloud-front-1 {
+    width: 90%;
+    bottom: -15%;
+    left: -15%;
+    opacity: calc(var(--scroll-progress-1) * 0.95);
+    filter: url(#cloud-mask) blur(6px);
+    transform: translateY(calc((1 - var(--scroll-progress-1)) * 400px)) scale(calc(1.1 + var(--scroll-progress-1) * 0.6));
+    will-change: transform, opacity;
+}
+
+.scene2-top-clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.s2-cloud {
+    position: absolute;
+    filter: url(#cloud-mask);
+    pointer-events: none;
+    transform-origin: top center;
+}
+
+/* Back cloud: moves up slowly as section scrolls, fades out */
+.s2-cloud-back {
+    width: 100%;
+    top: -15%;
+    left: 0;
+    opacity: calc(0.85 * (1 - clamp(0, (var(--scroll-progress-2) - 0.2) * 2.5, 1)));
+    filter: url(#cloud-mask) blur(3px);
+    transform: translateY(calc(var(--scroll-progress-2) * -120px)) scale(calc(1 + var(--scroll-progress-2) * 0.15));
+    will-change: transform, opacity;
+}
+
+/* Front cloud: moves up very fast, large, blurry, fades out early */
+.s2-cloud-front {
+    width: 120%;
+    top: -25%;
+    right: -10%;
+    opacity: calc(0.95 * (1 - clamp(0, (var(--scroll-progress-2) - 0.1) * 3, 1)));
+    filter: url(#cloud-mask) blur(8px);
+    transform: translateY(calc(var(--scroll-progress-2) * -350px)) scale(calc(1.2 + var(--scroll-progress-2) * 0.35)) scaleX(-1);
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   SCENE 2: DESTINATIONS (HIGH ALTITUDE FLIGHT & CLOUD PARALLAX)
+   ========================================================================== */
+/* Scene 2 sky background is now handled by the shared fixed .sky-bg-shared */
+
+.destinations-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--navbar-height) 2rem 2rem;
+    /* Slide in up and fade in as Section 2 enters, fully centered before sticking starts */
+    transform: translateY(calc(40vh - clamp(0, var(--scroll-progress-2) * 1.6, 1) * 40vh));
+    opacity: clamp(0, var(--scroll-progress-2) * 2, 1);
+    will-change: transform, opacity;
+}
+
+/* Global Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 700px;
+}
+
+.section-tag {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.8rem;
+    display: inline-block;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.section-desc {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+}
+
+/* Destinations Cards Layout */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1200px;
+    perspective: 1000px;
+}
+
+.dest-card {
+    background: var(--gradient-glass);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dest-card:hover {
+    transform: translateY(-12px) rotateY(2deg);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35), 0 0 20px rgba(0, 210, 255, 0.1);
+}
+
+.card-img-wrapper {
+    position: relative;
+    height: 240px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.dest-card:hover .card-img {
+    transform: scale(1.1);
+}
+
+.card-badge {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    background: rgba(5, 11, 20, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-light);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+}
+
+.card-info {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--color-text-light);
+}
+
+.card-text {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-price {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+}
+
+.price-val {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.card-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-light);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.dest-card:hover .card-btn {
+    background: var(--gradient-accent-blue);
+    color: #000;
+    border-color: transparent;
+    transform: rotate(-45deg);
+}
+
+/* Parallax Cloud Layers inside Scene 2 */
+.parallax-clouds-back,
+.parallax-clouds-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.parallax-clouds-back {
+    z-index: 2;
+    opacity: clamp(0, var(--scroll-progress-2) * 2, 0.6);
+}
+
+.parallax-clouds-front {
+    z-index: 15; /* Sits in front of the cards! */
+    /* Fades in early, then fades out as destinations slide in */
+    opacity: calc(clamp(0, var(--scroll-progress-2) * 4, 1) * (1 - clamp(0, (var(--scroll-progress-2) - 0.5) * 3, 1)));
+    transition: opacity 0.1s ease-out;
+}
+
+.p-cloud {
+    position: absolute;
+    filter: url(#cloud-mask) blur(2px);
+    pointer-events: none;
+}
+
+/* Back clouds - slow motion */
+.p-cloud-back-1 {
+    width: 800px;
+    height: auto;
+    top: 10%;
+    left: -5%;
+    opacity: 0.35;
+    transform: translateY(calc(var(--scroll-progress-2) * -70px));
+}
+
+.p-cloud-back-2 {
+    width: 750px;
+    height: auto;
+    bottom: 5%;
+    right: 5%;
+    opacity: 0.3;
+    transform: translateY(calc(var(--scroll-progress-2) * -50px));
+}
+
+/* Front clouds - fast motion */
+.p-cloud-front-1 {
+    width: 1000px;
+    height: auto;
+    bottom: -15%;
+    left: -15%;
+    opacity: 0.8;
+    transform: translateY(calc(var(--scroll-progress-2) * -280px)); /* Moves fast upwards on scroll */
+}
+
+.p-cloud-front-2 {
+    width: 900px;
+    height: auto;
+    top: -5%;
+    right: -10%;
+    opacity: 0.7;
+    transform: translateY(calc(var(--scroll-progress-2) * -220px));
+}
+
+/* ==========================================================================
+   SCENE 3: LUXURY EXPERIENCE & NIGHT SKY TRANSITION
+   ========================================================================== */
+.sky-bg-scene3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Soft gradient fade-in at the top to blend seamlessly with the shared fixed sky background */
+    background: linear-gradient(180deg, rgba(12, 27, 51, 0) 0%, rgba(12, 27, 51, 1) 20%, #081121 60%, #050b14 100%);
+}
+
+.night-sky-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Day-to-night fade based on scroll progress 3 */
+    background: linear-gradient(180deg, #030712 0%, #091024 60%, #111a30 100%);
+    opacity: var(--scroll-progress-3);
+    will-change: opacity;
+    z-index: 2;
+}
+
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: var(--scroll-progress-3);
+    background-image: 
+        radial-gradient(1.5px 1.5px at 15% 10%, #fff, rgba(0,0,0,0)),
+        radial-gradient(1.2px 1.2px at 45% 20%, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 75% 15%, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 85% 70%, #fff, rgba(0,0,0,0)),
+        radial-gradient(2.2px 2.2px at 60% 85%, #fff, rgba(0,0,0,0));
+    background-size: 50% 50%;
+    transform: translateY(calc(var(--scroll-progress-3) * -40px));
+    will-change: transform, opacity;
+}
+
+.aurora-glow {
+    position: absolute;
+    top: 0;
+    left: -20%;
+    width: 140%;
+    height: 100%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(26, 188, 156, 0.08) 0%, rgba(5, 11, 20, 0) 60%),
+                radial-gradient(ellipse at 80% 40%, rgba(41, 128, 185, 0.08) 0%, rgba(5, 11, 20, 0) 70%);
+    z-index: 4;
+    opacity: var(--scroll-progress-3);
+    filter: blur(40px);
+}
+
+.luxury-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+    /* Slide in up and fade in as Section 3 enters, fully centered before sticking starts */
+    transform: translateY(calc(40vh - clamp(0, var(--scroll-progress-3) * 1.6, 1) * 40vh));
+    opacity: clamp(0, var(--scroll-progress-3) * 2, 1);
+    will-change: transform, opacity;
+}
+
+.luxury-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4.5rem;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+/* Luxury Text styles */
+.title-light {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+}
+
+.desc-light {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    width: 54px;
+    height: 54px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-accent);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.feature-item:hover .feature-icon {
+    background: var(--gradient-accent-blue);
+    color: #000;
+    border-color: transparent;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 15px rgba(0, 210, 255, 0.3);
+}
+
+.feature-detail h4 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-text-light);
+}
+
+.feature-detail p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Luxury Showcase Image with Parallax Frames */
+.luxury-visual-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.luxury-frame {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.luxury-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    transform: scale(1.05) translateY(calc((var(--scroll-progress-3) - 0.5) * -20px));
+    will-change: transform;
+}
+
+.luxury-glow-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(5,11,20,0.8) 100%);
+    pointer-events: none;
+}
+
+.luxury-floating-badge {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    background: rgba(11, 25, 44, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.luxury-floating-badge i {
+    font-size: 2rem;
+    color: var(--color-accent);
+}
+
+.luxury-floating-badge div {
+    display: flex;
+    flex-direction: column;
+}
+
+.luxury-floating-badge div span:first-child {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+.luxury-floating-badge div span:last-child {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   SCENE 4: LANDING & BOOKING WIDGET (CITY LIGHTS & FLYING PLANE)
+   ========================================================================== */
+.scene-4 {
+    position: relative;
+    background: linear-gradient(180deg, #050b14 0%, #030810 100%);
+    z-index: 10;
+}
+
+.booking-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cityscape-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    /* Clean vector skyline background in SVG */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' fill='%23081121' fill-opacity='0.4'%3E%3Cpath d='M0,224L24,208C48,192,96,160,144,165.3C192,171,240,213,288,208C336,203,384,149,432,144C480,139,528,181,576,202.7C624,224,672,224,720,202.7C768,181,816,139,864,133.3C912,128,960,160,1008,181.3C1056,203,1104,213,1152,192C1200,171,1248,117,1296,122.7C1344,128,1392,192,1416,224L1440,256L1440,320L1416,320C1392,320,1344,320,1296,320C1248,320,1200,320,1152,320C1104,320,1056,320,1008,320C960,320,912,320,864,320C816,320,768,320,720,320C672,320,624,320,576,320C528,320,480,320,432,320C384,320,336,320,288,320C240,320,192,320,144,320C96,320,48,320,24,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") bottom/cover no-repeat;
+    /* Rises up as we scroll into Section 4 */
+    transform: translateY(calc(15vh - var(--scroll-progress-4) * 15vh));
+    will-change: transform;
+    opacity: 0.8;
+}
+
+.landing-stars {
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background-image: 
+        radial-gradient(1px 1px at 20% 40%, rgba(255,255,255,0.4), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 60% 15%, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80% 45%, rgba(255,255,255,0.4), rgba(0,0,0,0));
+    background-size: 50% 50%;
+}
+
+.flying-plane {
+    position: absolute;
+    top: 25%;
+    left: -5%;
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.15);
+    /* Moves across screen horizontally based on Section 4 scroll */
+    transform: translateX(calc(var(--scroll-progress-4) * 110vw)) translateY(calc(var(--scroll-progress-4) * -50px)) rotate(-10deg);
+    will-change: transform;
+}
+
+/* Boarding Pass Ticket Styles */
+.ticket-wrapper {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 720px;
+    z-index: 15;
+    pointer-events: none;
+    /* Opacity begins to fade only after sticking starts at progress 0.05 */
+    opacity: calc(1 - clamp(0, (var(--scroll-progress-4) - 0.05) * 5, 1));
+    will-change: opacity;
+}
+
+.ticket-container {
+    display: flex;
+    width: 100%;
+    height: 240px;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+}
+
+.ticket-half {
+    background: rgba(11, 25, 44, 0.7);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Left Half (Main Boarding Pass) */
+.ticket-left {
+    width: 68%;
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.25);
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    /* Rip animation begins exactly when Section 4 starts sticking at scroll progress 0.05 */
+    transform: translateX(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * -280px)) translateY(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * 60px)) rotate(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * -12deg));
+    will-change: transform;
+}
+
+/* Right Half (Passenger Stub) */
+.ticket-right {
+    width: 32%;
+    border-left: none;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    /* Rip animation begins exactly when Section 4 starts sticking at scroll progress 0.05 */
+    transform: translateX(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * 280px)) translateY(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * -60px)) rotate(calc(clamp(0, (var(--scroll-progress-4) - 0.05) * 4, 1) * 12deg));
+    will-change: transform;
+}
+
+/* Semi-circular tear notches using section background color overlay */
+.ticket-left::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #050b14;
+    z-index: 5;
+}
+
+.ticket-left::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #050b14;
+    z-index: 5;
+}
+
+.ticket-right::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #050b14;
+    z-index: 5;
+}
+
+.ticket-right::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #050b14;
+    z-index: 5;
+}
+
+/* Ticket Header Elements */
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.ticket-logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    background: var(--gradient-accent-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ticket-logo i {
+    margin-right: 4px;
+    color: var(--color-accent);
+}
+
+.ticket-class {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    text-transform: uppercase;
+}
+
+/* Route Information */
+.ticket-route {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.airport-code h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+    color: var(--color-text-light);
+}
+
+.ticket-left .airport-code h2 {
+    font-size: 2.5rem;
+}
+
+.airport-code span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.route-icon {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    opacity: 0.6;
+}
+
+/* Info Grid (Left Half) */
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item label,
+.stub-details label {
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+}
+
+.info-item strong,
+.stub-details strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+/* Stub Details (Right Half) */
+.stub-details {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Realistic CSS Barcode */
+.ticket-barcode-container {
+    margin-top: auto;
+    width: 100%;
+}
+
+.barcode {
+    display: flex;
+    align-items: flex-end;
+    height: 35px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.bar {
+    height: 100%;
+    background-color: var(--color-text-light);
+    margin-right: 2px;
+}
+
+.bar-w1 { width: 1px; }
+.bar-w2 { width: 2px; }
+.bar-w3 { width: 3px; }
+.bar-w4 { width: 4px; }
+
+/* Booking Widget Card */
+.booking-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    width: 90%;
+    margin: 0 auto; /* Centered vertically via flexbox in booking-sticky-container */
+    /* Form fades in from Y scroll progress 0.15 to 0.35 (fully visible when ticket rip is complete) */
+    opacity: clamp(0, (var(--scroll-progress-4) - 0.15) * 5, 1);
+    transform: translateY(calc(80px - clamp(0, (var(--scroll-progress-4) - 0.15) * 5, 1) * 80px));
+    will-change: transform, opacity;
+}
+
+.booking-card {
+    background: rgba(11, 25, 44, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 2rem; /* Shrunk padding to fit smaller screen heights */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 210, 255, 0.05);
+}
+
+.booking-card-header {
+    text-align: center;
+    margin-bottom: 1.5rem; /* Shrunk from 2.5rem to save vertical height */
+}
+
+.booking-card-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.5px;
+}
+
+.booking-card-header p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Booking Form Elements */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* Shrunk from 1.8rem to fit smaller screens */
+}
+
+.form-row-trip-type {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 1.2rem;
+}
+
+.trip-type-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.trip-type-label input {
+    display: none;
+}
+
+.trip-type-label span::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+    transition: all 0.3s ease;
+}
+
+.trip-type-label.active {
+    color: var(--color-accent);
+}
+
+.trip-type-label.active span::before {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    box-shadow: inset 0 0 0 2px #0b192c;
+}
+
+/* Route & Date Grids */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-grid-three {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.input-group label i {
+    color: var(--color-accent);
+}
+
+.input-group select,
+.input-group input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.8rem 1rem; /* Shrunk from 1rem 1.2rem to fit smaller heights */
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.input-group select option {
+    background-color: #0b192c;
+    color: var(--color-text-light);
+}
+
+.input-group select:focus,
+.input-group input:focus {
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+/* Submit Button */
+.btn-submit {
+    background: var(--gradient-accent-blue);
+    color: #000;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    padding: 1.2rem;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 210, 255, 0.25);
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+}
+
+/* ==========================================================================
+   FOOTER (PREMIUM MINI FOOTER)
+   ========================================================================== */
+.main-footer {
+    position: relative;
+    z-index: 10;
+    background: rgba(5, 11, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4rem 2rem 2rem;
+    width: 100%;
+    margin-top: 0; /* Align naturally right after the booking section */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand .logo {
+    margin-bottom: 1.5rem;
+}
+
+.footer-brand p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-light);
+}
+
+.footer-col a {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: var(--color-accent);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.footer-socials a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-muted);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--gradient-accent-blue);
+    color: #000;
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .destinations-grid {
+        gap: 1.5rem;
+    }
+    
+    .luxury-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .luxury-visual-side {
+        order: -1;
+    }
+    
+    .luxury-frame {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 70px;
+    }
+
+    .nav-links, .nav-actions {
+        display: none; /* In a real app we'd add a hamburger menu, but let's keep it clean or handle it */
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .form-grid, .form-grid-three {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .booking-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-links-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

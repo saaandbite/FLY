@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyAero - Jendela Menuju Petualangan Baru</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SVG Filter for Cloud Transparency (Removes Black Background) -->
+    <svg width="0" height="0" style="position: absolute; pointer-events: none; visibility: hidden;">
+        <filter id="cloud-mask">
+            <feColorMatrix type="matrix" values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0.33 0.33 0.33 0 0
+            "/>
+        </filter>
+    </svg>
+
+    <!-- Shared Sky Background for Scene 1 & 2 to prevent any seams -->
+    <div class="sky-bg-shared"></div>
+
+    <!-- Navbar Premium -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-paper-plane nav-logo-icon"></i>
+                <span>Fly<span class="logo-accent">Aero</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#hero-section" class="active">Beranda</a>
+                <a href="#destinations-section">Destinasi</a>
+                <a href="#luxury-section">Layanan</a>
+                <a href="#booking-section">Pesan Penerbangan</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#booking-section" class="btn-nav">Pesan Sekarang</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Parallax Container -->
+    <main class="parallax-container">
+        
+        <!-- SCENE 1: HERO - KABIN & JENDELA PESAWAT -->
+        <section id="hero-section" class="parallax-section scene-1">
+            <div class="sticky-container">
+                <!-- Ambient glow behind the window -->
+                <div class="ambient-glow"></div>
+                
+                <!-- Clouds drifting behind the window -->
+                <div class="clouds-bg">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud1_1784010640449.png" class="cloud cloud-1" alt="Cloud">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="cloud cloud-2" alt="Cloud">
+                </div>
+                
+                <!-- The Airplane Window Foreground -->
+                <div class="window-overlay">
+                    <img src="assets/Desain tanpa judul (3).png" alt="Jendela Pesawat" class="window-img">
+                </div>
+                
+                <!-- Hero Content (Text) -->
+                <div class="hero-content">
+                    <span class="hero-tag">Selamat Datang di FlyAero</span>
+                    <h1 class="hero-title">Jendela Menuju<br>Petualangan Baru</h1>
+                    <p class="hero-desc">Pemandangan menakjubkan dan kenyamanan kelas dunia menanti Anda di balik jendela ini. Gulir ke bawah untuk lepas landas.</p>
+                    <div class="scroll-indicator">
+                        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+                        <span>Gulir untuk Terbang</span>
+                    </div>
+                </div>
+                <!-- Transition clouds at the bottom of Hero -->
+                <div class="hero-bottom-clouds">
+                    <!-- Layer 1: Back (slow, smaller) -->
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="t-cloud t-cloud-back-1" alt="Cloud">
+                    <!-- Layer 2: Mid (medium, normal speed) -->
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud1_1784010640449.png" class="t-cloud t-cloud-mid-1" alt="Cloud">
+                    <!-- Layer 3: Front (large, fast, blurry) -->
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="t-cloud t-cloud-front-1" alt="Cloud">
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 2: DESTINATIONS - MENEMBUS AWAN -->
+        <section id="destinations-section" class="parallax-section scene-2">
+            <div class="sticky-container">
+                <!-- Transition clouds at the top of Scene 2 -->
+                <div class="scene2-top-clouds">
+                    <!-- Layer 1: Back (slow) -->
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="s2-cloud s2-cloud-back" alt="Cloud">
+                    <!-- Layer 2: Front (fast, large) -->
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud1_1784010640449.png" class="s2-cloud s2-cloud-front" alt="Cloud">
+                </div>
+
+                <!-- Parallax Clouds - Back Layer -->
+                <div class="parallax-clouds-back">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="p-cloud p-cloud-back-1" alt="Cloud">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud1_1784010640449.png" class="p-cloud p-cloud-back-2" alt="Cloud">
+                </div>
+
+                <!-- Main Content Destinations -->
+                <div class="destinations-content">
+                    <div class="section-header">
+                        <span class="section-tag">Jelajahi Dunia</span>
+                        <h2 class="section-title">Destinasi Impian Terpopuler</h2>
+                        <p class="section-desc">Pilihlah petualangan Anda berikutnya dengan penerbangan langsung terbaik kami.</p>
+                    </div>
+
+                    <!-- Destination Cards Grid -->
+                    <div class="destinations-grid">
+                        <!-- Card 1: Tokyo -->
+                        <div class="dest-card card-tokyo">
+                            <div class="card-img-wrapper">
+                                <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/tokyo_1784009758335.png" alt="Tokyo" class="card-img">
+                                <div class="card-badge">Asia</div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Tokyo, Jepang</h3>
+                                <p class="card-text">Temukan keharmonisan antara tradisi kuno dan teknologi futuristik yang memukau.</p>
+                                <div class="card-footer">
+                                    <span class="card-price">Mulai <span class="price-val">IDR 7.8M</span></span>
+                                    <a href="#booking-section" class="card-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Paris -->
+                        <div class="dest-card card-paris">
+                            <div class="card-img-wrapper">
+                                <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/paris_1784009771561.png" alt="Paris" class="card-img">
+                                <div class="card-badge">Eropa</div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Paris, Prancis</h3>
+                                <p class="card-text">Rasakan atmosfer romantis, seni kelas dunia, dan kuliner legendaris yang tak terlupakan.</p>
+                                <div class="card-footer">
+                                    <span class="card-price">Mulai <span class="price-val">IDR 10.2M</span></span>
+                                    <a href="#booking-section" class="card-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Bali -->
+                        <div class="dest-card card-bali">
+                            <div class="card-img-wrapper">
+                                <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/bali_1784009786279.png" alt="Bali" class="card-img">
+                                <div class="card-badge">Tropis</div>
+                            </div>
+                            <div class="card-info">
+                                <h3>Bali, Indonesia</h3>
+                                <p class="card-text">Lepaskan penat di pantai berpasir putih, pura megah, dan hutan tropis yang menenangkan.</p>
+                                <div class="card-footer">
+                                    <span class="card-price">Mulai <span class="price-val">IDR 2.4M</span></span>
+                                    <a href="#booking-section" class="card-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parallax Clouds - Front Layer (moves faster) -->
+                <div class="parallax-clouds-front">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud1_1784010640449.png" class="p-cloud p-cloud-front-1" alt="Cloud">
+                    <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/cloud2_1784010654656.png" class="p-cloud p-cloud-front-2" alt="Cloud">
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: LUXURY - KENYAMANAN KABIN & TRANSISI MALAM -->
+        <section id="luxury-section" class="parallax-section scene-3">
+            <div class="sticky-container">
+                <!-- Night Sky Background that fades in as we scroll -->
+                <div class="sky-bg-scene3">
+                    <div class="night-sky-overlay"></div>
+                    <div class="stars-container"></div>
+                    <div class="aurora-glow"></div>
+                </div>
+
+                <!-- Luxury Experience Content -->
+                <div class="luxury-content">
+                    <div class="luxury-grid">
+                        <div class="luxury-text-side">
+                            <span class="section-tag tag-light">Kenyamanan Premium</span>
+                            <h2 class="section-title title-light">Terbang Lebih Nyaman Di Setiap Ketinggian</h2>
+                            <p class="section-desc desc-light">Kami mendefinisikan ulang kemewahan di udara. Dapatkan pengalaman penerbangan yang tenang, santai, dan dipenuhi pelayanan prima dari kru terbaik kami.</p>
+                            
+                            <div class="features-list">
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
+                                    <div class="feature-detail">
+                                        <h4>Kursi Flat-Bed Ergonomis</h4>
+                                        <p>Ubah kursi Anda menjadi tempat tidur datar yang nyaman lengkap dengan bantal bulu angsa.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fa-solid fa-utensils"></i></div>
+                                    <div class="feature-detail">
+                                        <h4>Kuliner Bintang Lima</h4>
+                                        <p>Sajian hidangan lezat kelas dunia yang disiapkan langsung oleh koki berbakat kami.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="fa-solid fa-wifi"></i></div>
+                                    <div class="feature-detail">
+                                        <h4>Konektivitas Tanpa Batas</h4>
+                                        <p>Layanan Wi-Fi berkecepatan tinggi gratis untuk terus terhubung selama penerbangan.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase Side with parallax overlay -->
+                        <div class="luxury-visual-side">
+                            <div class="luxury-frame">
+                                <img src="/home/saaandd/.gemini/antigravity-ide/brain/5b12e246-44f5-45c2-8b5a-cf663be8718e/luxury_cabin_1784009801324.png" alt="First Class Cabin" class="luxury-img">
+                                <div class="luxury-glow-effect"></div>
+                                <div class="luxury-floating-badge">
+                                    <i class="fa-solid fa-award"></i>
+                                    <div>
+                                        <span>Maskapai Terbaik</span>
+                                        <span>Peringkat Bintang 5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 4: LANDING & BOOKING ENGINE -->
+        <section id="booking-section" class="parallax-section scene-4">
+            <div class="sticky-container booking-sticky-container">
+                <!-- Background night city rising up -->
+                <div class="booking-bg-container">
+                    <div class="cityscape-bg"></div>
+                    <div class="landing-stars"></div>
+                    <div class="flying-plane">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                </div>
+            <!-- Boarding Pass Ticket Ripping Parallax -->
+            <div class="ticket-wrapper">
+                <div class="ticket-container">
+                    <!-- Left Half (Main Boarding Pass) -->
+                    <div class="ticket-half ticket-left">
+                        <div class="ticket-header">
+                            <span class="ticket-logo"><i class="fa-solid fa-paper-plane"></i> FlyAero</span>
+                            <span class="ticket-class">FIRST CLASS</span>
+                        </div>
+                        <div class="ticket-body">
+                            <div class="ticket-route">
+                                <div class="airport-code">
+                                    <h2>CGK</h2>
+                                    <span>Jakarta</span>
+                                </div>
+                                <div class="route-icon">
+                                    <i class="fa-solid fa-plane"></i>
+                                </div>
+                                <div class="airport-code">
+                                    <h2>HND</h2>
+                                    <span>Tokyo</span>
+                                </div>
+                            </div>
+                            <div class="ticket-info-grid">
+                                <div class="info-item">
+                                    <label>PASSENGER NAME</label>
+                                    <strong>LUXURY TRAVELER</strong>
+                                </div>
+                                <div class="info-item">
+                                    <label>FLIGHT</label>
+                                    <strong>FA 801</strong>
+                                </div>
+                                <div class="info-item">
+                                    <label>SEAT</label>
+                                    <strong>1A</strong>
+                                </div>
+                                <div class="info-item">
+                                    <label>GATE</label>
+                                    <strong>G5</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Half (Passenger Stub) -->
+                    <div class="ticket-half ticket-right">
+                        <div class="ticket-header">
+                            <span class="ticket-class">PASSENGER STUB</span>
+                        </div>
+                        <div class="ticket-body">
+                            <div class="ticket-route">
+                                <div class="airport-code">
+                                    <h2>CGK</h2>
+                                </div>
+                                <div class="route-icon">
+                                    <i class="fa-solid fa-plane"></i>
+                                </div>
+                                <div class="airport-code">
+                                    <h2>HND</h2>
+                                </div>
+                            </div>
+                            <div class="stub-details">
+                                <div>
+                                    <label>FLIGHT</label>
+                                    <strong>FA 801</strong>
+                                </div>
+                                <div>
+                                    <label>SEAT</label>
+                                    <strong>1A</strong>
+                                </div>
+                            </div>
+                            <div class="ticket-barcode-container">
+                                <div class="barcode">
+                                    <span class="bar bar-w3"></span><span class="bar bar-w1"></span><span class="bar bar-w2"></span>
+                                    <span class="bar bar-w1"></span><span class="bar bar-w4"></span><span class="bar bar-w1"></span>
+                                    <span class="bar bar-w2"></span><span class="bar bar-w3"></span><span class="bar bar-w1"></span>
+                                    <span class="bar bar-w1"></span><span class="bar bar-w2"></span><span class="bar bar-w3"></span>
+                                    <span class="bar bar-w1"></span><span class="bar bar-w4"></span><span class="bar bar-w1"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-content">
+                <div class="booking-card">
+                    <div class="booking-card-header">
+                        <h2>Siap Lepas Landas?</h2>
+                        <p>Tentukan destinasi Anda dan jadwalkan penerbangan sekarang dengan penawaran harga terbaik.</p>
+                    </div>
+                    
+                    <form class="booking-form" onsubmit="event.preventDefault(); alert('Mencari penerbangan terbaik untuk Anda...');">
+                        <!-- Trip Type -->
+                        <div class="form-row-trip-type">
+                            <label class="trip-type-label active">
+                                <input type="radio" name="triptype" checked>
+                                <span>Sekali Jalan</span>
+                            </label>
+                            <label class="trip-type-label">
+                                <input type="radio" name="triptype">
+                                <span>Pulang Pergi</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Flight Route -->
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-plane-departure"></i> Kota Asal</label>
+                                <select required>
+                                    <option value="" disabled selected>Pilih Bandara Asal...</option>
+                                    <option value="CGK">Jakarta (CGK)</option>
+                                    <option value="SUB">Surabaya (SUB)</option>
+                                    <option value="DPS">Bali Denpasar (DPS)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-plane-arrival"></i> Kota Tujuan</label>
+                                <select required>
+                                    <option value="" disabled selected>Pilih Destinasi...</option>
+                                    <option value="HND">Tokyo Haneda (HND)</option>
+                                    <option value="CDG">Paris Charles de Gaulle (CDG)</option>
+                                    <option value="DPS">Bali Denpasar (DPS)</option>
+                                    <option value="SIN">Singapore Changi (SIN)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Date and Passengers -->
+                        <div class="form-grid-three">
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-calendar-alt"></i> Pergi</label>
+                                <input type="date" required value="2026-07-20">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-users"></i> Penumpang</label>
+                                <select>
+                                    <option value="1">1 Dewasa</option>
+                                    <option value="2">2 Dewasa</option>
+                                    <option value="3">3 Dewasa</option>
+                                    <option value="4">4 Dewasa</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-crown"></i> Kelas</label>
+                                <select>
+                                    <option value="economy">Ekonomi</option>
+                                    <option value="business">Bisnis</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-magnifying-glass"></i> Cari Penerbangan
+                        </button>
+                    </form>
+                </div>
+            </div>
+            </div> <!-- Close sticky-container -->
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <a href="#" class="logo">
+                            <i class="fa-solid fa-paper-plane nav-logo-icon"></i>
+                            <span>Fly<span class="logo-accent">Aero</span></span>
+                        </a>
+                        <p>Kenyamanan terbang tanpa batas, melayani rute internasional dan domestik dengan standar keselamatan tertinggi.</p>
+                    </div>
+                    <div class="footer-links-grid">
+                        <div class="footer-col">
+                            <h4>Perusahaan</h4>
+                            <a href="#">Tentang Kami</a>
+                            <a href="#">Karir</a>
+                            <a href="#">Berita</a>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Dukungan</h4>
+                            <a href="#">Pusat Bantuan</a>
+                            <a href="#">Syarat & Ketentuan</a>
+                            <a href="#">Kebijakan Privasi</a>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Hubungi Kami</h4>
+                            <a href="#"><i class="fa-solid fa-envelope"></i> support@flyaero.com</a>
+                            <a href="#"><i class="fa-solid fa-phone"></i> +62 21 1234 5678</a>
+                            <div class="footer-socials">
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 FlyAero Airline. Seluruh Hak Cipta Dilindungi.</p>
+                </div>
+            </footer>
+
+    </main>
+
+    <!-- Main JavaScript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
